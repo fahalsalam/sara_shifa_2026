@@ -1,3 +1,55 @@
+# ============================================================================
+#  SARA - HOW TO SET UP AND RUN THIS PROJECT
+# ============================================================================
+#
+#  WHAT YOU NEED FIRST
+#    - A laptop with a webcam and microphone (Windows, macOS or Linux)
+#    - Python 3.11 from https://www.python.org/downloads/
+#      (use 3.11 exactly; the hand-tracking tool does not work on newer versions)
+#    - Google Chrome
+#    - Internet, for the one-time setup only
+#
+#  FIRST-TIME SETUP (do this once on each computer)
+#
+#    1. Get the project and go into its folder:
+#         git clone https://github.com/fahalsalam/sara_shifa_2026.git
+#         cd sara_shifa_2026
+#
+#    2. Create a private tool box (a folder called "venv"):
+#         Windows:        py -3.11 -m venv venv
+#         Mac or Linux:   python3.11 -m venv venv
+#
+#    3. Switch the tool box on (you should then see "(venv)" at the start of the line):
+#         Windows:        venv\Scripts\activate
+#         Mac or Linux:   source venv/bin/activate
+#
+#    4. Install everything listed in this file:
+#         pip install -r requirements.txt
+#
+#  STARTING SARA (every time)
+#
+#    1. Open a terminal in the project folder and switch the tool box on (step 3 above).
+#    2. Start SARA, and keep this window open while you use it:
+#         python web_app.py
+#    3. Open this address in Chrome, then click "Open SARA":
+#         http://127.0.0.1:5050
+#    4. When Chrome asks for the camera and microphone, click "Allow".
+#
+#  STOPPING SARA
+#    Press Ctrl + C in the terminal window.
+#
+#  GOOD TO KNOW
+#    - The first time you use the Speak tab, the speech tool downloads once
+#      (about 480 MB). After that SARA works without internet.
+#    - "python is not recognised" or "No module named ...": the tool box is not
+#      switched on. Do step 3 of the setup again.
+#    - More help: README.md and the guides in the docs folder
+#      (SARA-Student-Guide.pdf, and SARA-Student-Guide-Malayalam.pdf).
+#
+# ============================================================================
+#  PACKAGES (installed by step 4)
+# ============================================================================
+
 # SARA AI POC - tested with Python 3.11 on macOS (Apple Silicon)
 # mediapipe 0.10.21 is the last release line that still ships the legacy
 # "mp.solutions.hands" API with the hand model bundled (no download needed).
