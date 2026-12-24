@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SARA · Sign to speech, speech to sign</title>
+  <meta name="description" content="SARA reads hand signs from a webcam and says them aloud, and turns spoken English or Malayalam into signs. It runs entirely on your computer.">
+  <!-- Fonts load from Google Fonts when online; the page falls back to system fonts offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/landing.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="nav-wrap" id="navWrap">
+    <div class="nav">
+      <a class="brand" href="/" aria-label="SARA home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <g stroke-width="2.4" stroke-linecap="round" fill="none">
+            <path d="M16 28 L9 19 L6 12" stroke="#E4572E"/>
+            <path d="M16 28 L12 15 L11 6" stroke="#E9A23B"/>
+            <path d="M16 28 L16 14 L16 4" stroke="#3E9B5B"/>
+            <path d="M16 28 L20 15 L21 7" stroke="#2E7DAF"/>
+            <path d="M16 28 L23 18 L26 12" stroke="#8E4A9E"/>
+          </g>
+        </svg>
+        <span>SARA</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <a class="btn btn-accent btn-small" href="/app">Open SARA</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero panel -->
+    <section class="hero-wrap">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="pill"><span class="dot"></span>Runs fully on your computer</p>
+          <h1>Sign to speech. Speech to sign.</h1>
+          <p class="lede">SARA watches your hand through the webcam and says the sign out loud.
+            Speak in English or Malayalam and it shows the sign back as a hand.</p>
+          <div class="actions">
+            <a class="btn btn-accent" href="/app">Open SARA</a>
+            <a class="btn btn-ghost" href="/app#speak">Speak a sign</a>
+          </div>
+          <p class="fine">Works in Chrome with a webcam and a microphone. No account needed.</p>
+        </div>
+        <div class="hero-visual">
+          <figure class="hero-photo">
+            <img src="/static/img/hello.jpg" width="1800" height="1013" alt="A smiling woman waves hello at the camera in a bright, colourful room.">
+          </figure>
+          <figure class="stage" aria-label="Animated hand showing SARA's signs">
+            <canvas id="handCanvas" aria-hidden="true"></canvas>
+            <figcaption class="stage-caption">
+              <span class="stage-word" id="stageWord" aria-live="polite">HELLO</span>
+              <span class="stage-say" id="stageSay"></span>
+            </figcaption>
+            <p class="stage-empty" id="stageEmpty" hidden></p>
+          </figure>
+        </div>
+      </div>
+      <div class="picker-row">
+        <p class="picker-label">Signs SARA knows on this computer</p>
+        <div class="sign-picker" id="signPicker" role="group" aria-label="Choose a sign to show"></div>
+      </div>
+    </section>
+
+    <!-- Live numbers from this computer -->
+    <section class="stats-wrap" aria-labelledby="statsTitle">
+      <div class="stats">
+        <div class="stats-head">
+          <h2 id="statsTitle">Measured on this computer, not promised</h2>
+          <p id="statsNote">These figures are read from your own recordings and your last training run.</p>
+        </div>
+        <dl class="stat-grid">
+          <div><span class="live-badge">Live</span><dd id="statExamples">–</dd><dt>Examples recorded</dt></div>
+          <div><span class="live-badge">Live</span><dd id="statSigns">–</dd><dt>Signs set up</dt></div>
+          <div><span class="live-badge">Live</span><dd id="statAccuracy">–</dd><dt id="statAccuracyLabel">Correct on unseen examples</dt></div>
+          <div><span class="live-badge off">Built in</span><dd>2</dd><dt>Spoken languages</dt></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Feature grid -->
+    <section class="section" id="features" aria-labelledby="featTitle">
+      <div class="section-head">
+        <h2 id="featTitle">Everything needed for a two-way conversation</h2>
+        <p>One local app covers both directions, plus the tools to teach it new signs.</p>
+      </div>
+      <ul class="feature-grid">
+        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12V6.5a1.5 1.5 0 013 0V11m0-5.5v-1a1.5 1.5 0 013 0V11m0-5a1.5 1.5 0 013 0v6m0-3.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1.5a6 6 0 01-4.6-2.2L4 15.5a1.6 1.6 0 012.4-2L7 14"/></svg></span><h3>Reads signs from a webcam</h3><p>Finds 21 points on your hand and names the sign in real time.</p></li>
+        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500h3l5-4v13l-5-4H4v-5z"/><path d="M16 9a4 4 0 010 6M18.500 6.500a8 8 0 010 11"/></svg></span><h3>Speaks the word aloud</h3><p>Each recognised sign is read out and added to a running transcript.</p></li>
+        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg></span><h3>Turns speech into signs</h3><p>Hold a button, talk, and each word is shown as a drawn hand.</p></li>
+        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.300 6.4-3.800 9c-2.500-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z"/></svg></span><h3>English and Malayalam</h3><p>Understands Malayalam script and Malayalam typed in English letters.</p></li>
+        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 4.500-9 4.500-9-4.500L12 4z"/><path d="M7 11v4.500c1.300 1.300 3 2 5 2s3.700-.7 5-2V11M21 8.500V14"/></svg></span><h3>Learns your own signs</h3><p>Record examples, train with one click, and see honest test scores.</p></li>
+        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 018 0v2.500M12 14.500v2"/></svg></span><h3>Private by design</h3><p>Camera, voice and recordings never leave this computer.</p></li>
+      </ul>
+    </section>
+
+    <!-- Product cards -->
+    <section class="section tight" aria-label="The two directions">
+      <article class="product">
+        <figure class="product-media photo">
+          <img src="/static/img/signing.jpg" width="1600" height="1067" loading="lazy" alt="Two hands signing to each other, one in sharp focus and one blurred in the foreground.">
+        </figure>
+        <div class="product-copy">
+          <p class="tag">Recognize</p>
+          <h3>Signs become words</h3>
+          <p>Hold a sign up to the camera. SARA names it, reads the word aloud and keeps the conversation on screen.</p>
+          <ul class="ticks">
+            <li>A running transcript you can clear at any time</li>
+            <li>A confidence setting, so it stays quiet when it isn't sure</li>
+            <li>Read-aloud you can switch on or off</li>
+          </ul>
+          <div class="actions"><a class="btn btn-navy" href="/app">Open Recognize</a></div>
+        </div>
+      </article>
+
+      <article class="product flip">
+        <figure class="product-media shot">
+          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>127.0.0.1:5050/app</span></div>
+          <img src="/static/img/app-speak.jpg" width="1280" height="795" loading="lazy" alt="SARA's Speak tab: the words “Good morning, hello” were heard and a drawn hand shows the Good Morning sign.">
+        </figure>
+        <div class="product-copy">
+          <p class="tag">Speak</p>
+          <h3>Words become signs</h3>
+          <p>Hold the speak button and talk. Speech is turned into text on this machine and each sign is drawn as a hand.</p>
+          <ul class="ticks">
+            <li>Phrases like “good morning” are matched before single words</li>
+            <li>Names and other words are spelled out letter by letter</li>
+            <li>Type a sentence instead if you'd rather not speak</li>
+          </ul>
+          <div class="actions"><a class="btn btn-navy" href="/app#speak">Open Speak</a></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Why it matters -->
+    <section class="band-wrap" aria-labelledby="bandTitle">
+      <div class="band">
+        <img src="/static/img/hands-dark.jpg" width="1800" height="1013" loading="lazy" alt="">
+        <div class="band-inner">
+          <h2 id="bandTitle">A conversation shouldn't depend on both people knowing how to sign.</h2>
+          <p>SARA is a small step towards that: a webcam, a microphone and a model you train yourself.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works: a real sequence -->
+    <section class="section" id="how" aria-labelledby="howTitle">
+      <div class="section-head">
+        <h2 id="howTitle">Teach it your own hands in three steps</h2>
+        <p>SARA learns from examples you record. Everything happens inside the app.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-n" aria-hidden="true">1</span>
+          <h3>Record</h3>
+          <p>Pick a sign, hold Space and move your hand a little. About a hundred examples per sign is a good start.</p>
+          <p class="live" id="liveRecord"></p>
+        </li>
+        <li>
+          <span class="step-n" aria-hidden="true">2</span>
+          <h3>Train</h3>
+          <p>One click builds a model and tests it on examples it hasn't seen, so you know how well it does.</p>
+          <p class="live" id="liveTrain"></p>
+        </li>
+        <li>
+          <span class="step-n" aria-hidden="true">3</span>
+          <h3>Use</h3>
+          <p>Sign to the camera and hear the words, or speak and see the signs. Add a sign by giving it a word.</p>
+          <p class="live" id="liveUse"></p>
+        </li>
+      </ol>
+      <div class="how-media">
+        <figure class="photo teach-photo">
+          <img src="/static/img/teach.jpg" width="1400" height="933" loading="lazy" alt="A teacher shows a child a number with her fingers at a classroom table.">
+        </figure>
+        <figure class="shot teach-shot">
+          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>127.0.0.1:5050/app#train</span></div>
+          <img src="/static/img/app-train.jpg" width="1280" height="795" loading="lazy" alt="SARA's Train tab showing accuracy, a per-gesture table and a confusion matrix for six gestures.">
+          <figcaption>The Train tab after a real training run. Every score comes from examples the model had not seen.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="privacy-wrap" id="privacy" aria-labelledby="privacyTitle">
+      <div class="privacy">
+        <div class="section-head on-dark">
+          <h2 id="privacyTitle">Your camera and voice stay on this computer</h2>
+          <p>There is no cloud service behind SARA. The server it talks to is the one running on your own machine.</p>
+        </div>
+        <ul class="facts">
+          <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12V6.5a1.5 1.5 0 013 0V11m0-5.5v-1a1.5 1.5 0 013 0V11m0-5a1.5 1.5 0 013 0v6m0-3.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1.5a6 6 0 01-4.6-2.2L4 15.5a1.6 1.6 0 012.4-2L7 14"/></svg></span><h3>Video stays local</h3><p>Frames go only to the SARA server on this machine and are not saved unless you are recording samples.</p></li>
+          <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M8.500 16.500a5 5 0 017 0M5 13a10 10 0 014-2.400M19 13a10 10 0 00-5-2.700M2 9.500a15 15 0 014.500-3M22 9.500A15 15 0 0010.500 5.200"/><circle cx="12" cy="19.500" r=".6" fill="currentColor"/></svg></span><h3>Speech works offline</h3><p>A Whisper model stored on this computer recognises speech. No audio is sent to an online service.</p></li>
+          <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 018 0v2.500M12 14.500v2"/></svg></span><h3>No account, no tracking</h3><p>Nothing to sign up for and nothing watching what you do. Close the window and it stops.</p></li>
+          <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10a5.500 5.500 0 010 11H8"/><path d="M8 5L4 9l4 4"/></svg></span><h3>Your data, your control</h3><p>Recordings are one file of hand points, not pictures. Back it up, clear it, or undo a clear.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ, including honest limits -->
+    <section class="section faq" id="faq" aria-labelledby="faqTitle">
+      <div class="section-head left">
+        <h2 id="faqTitle">Questions, answered plainly</h2>
+        <p>SARA is a research prototype. Here is what it can and can't do today.</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Is this real Indian Sign Language?</summary>
+          <p>No. The six signs are demonstration poses chosen because they are easy to tell apart. They are not verified Indian Sign Language. Real signing uses movement, both hands and facial expression, which a single still pose can't capture.</p>
+        </details>
+        <details>
+          <summary>How accurate is it?</summary>
+          <p>It depends on who recorded the examples, the light and the camera. The Train tab shows scores measured on examples the model had not seen. Expect lower accuracy with a new person or room until you record with several people and retrain.</p>
+        </details>
+        <details>
+          <summary>Does it need the internet?</summary>
+          <p>No. Hand tracking, the sign model and speech recognition all run on this computer. This page loads its typeface from Google Fonts when online and falls back to a system font offline.</p>
+        </details>
+        <details>
+          <summary>Can I add my own signs and words?</summary>
+          <p>Yes. Add a sign and the words that trigger it in the settings file, record about a hundred examples on the Collect tab, then train. Phrases of several words work too.</p>
+        </details>
+        <details>
+          <summary>What do I need to run it?</summary>
+          <p>A computer with a webcam and a microphone, Python 3.11, and Chrome, Edge or Safari. Start it with the command below and open this page.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Closing call to action -->
+    <section class="cta-wrap" aria-labelledby="ctaTitle">
+      <div class="cta">
+        <div class="cta-copy">
+          <h2 id="ctaTitle">Try a sign now</h2>
+          <p>Open the app, turn on the camera and hold up a hand. Next time, start SARA from its folder with this command.</p>
+          <pre><code>source venv/bin/activate &amp;&amp; python web_app.py</code></pre>
+          <div class="actions">
+            <a class="btn btn-accent" href="/app">Open SARA</a>
+            <a class="btn btn-ghost" href="/app#collect">Record a sign</a>
+          </div>
+        </div>
+        <figure class="cta-photo">
+          <img src="/static/img/peace.jpg" loading="lazy" alt="A hand raised against a pale sky, making a V sign.">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><g stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M16 28 L9 19 L6 12" stroke="#E4572E"/><path d="M16 28 L12 15 L11 6" stroke="#E9A23B"/><path d="M16 28 L16 14 L16 4" stroke="#3E9B5B"/><path d="M16 28 L20 15 L21 7" stroke="#2E7DAF"/><path d="M16 28 L23 18 L26 12" stroke="#8E4A9E"/></g></svg><span>SARA</span></a>
+        <p>A smart AI-based universal communication and accessibility system. Research prototype.</p>
+      </div>
+      <nav aria-label="App">
+        <h3>App</h3>
+        <a href="/app">Recognize</a><a href="/app#speak">Speak</a><a href="/app#collect">Collect</a><a href="/app#train">Train</a><a href="/app#dataset">Dataset</a>
+      </nav>
+      <nav aria-label="This page">
+        <h3>This page</h3>
+        <a href="#features">Features</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a>
+      </nav>
+      <div>
+        <h3>Built with</h3>
+        <p>MediaPipe hand tracking, a scikit-learn model and Whisper speech recognition, all running locally.</p>
+      </div>
+    </div>
+    <p class="credits">Photos from Unsplash by @silverkblack, @fethibenattallah, @nicreates, @ahmdrzarzai and @patrickian4. The people pictured are not SARA users.</p>
+  </footer>
+
+  <script src="/static/hand.js"></script>
+  <script src="/static/landing.js"></script>
+</body>
+</html>

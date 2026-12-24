@@ -1,0 +1,14 @@
+# SARA AI POC - tested with Python 3.11 on macOS (Apple Silicon)
+# mediapipe 0.10.21 is the last release line that still ships the legacy
+# "mp.solutions.hands" API with the hand model bundled (no download needed).
+mediapipe==0.10.21
+# mediapipe depends on the contrib build of OpenCV; do NOT also install
+# "opencv-python" - two OpenCV packages in one environment break "import cv2".
+opencv-contrib-python==4.11.0.86
+numpy>=1.26,<2           # mediapipe 0.10.21 requires NumPy 1.x
+pandas>=2.2
+scikit-learn>=1.5
+joblib>=1.4
+matplotlib>=3.8          # optional: bar chart + confusion matrix PNGs
+flask>=3.0               # local web interface (web_app.py)
+faster-whisper>=1.1      # offline speech recognition for the web app's "Speak" tab

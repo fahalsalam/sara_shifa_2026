@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SARA: a student guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #0D1630; --navy-2: #18244A; --ink: #0D1630; --muted: #586179; --line: #E2E6EE;
+    --bg: #F4F6FA; --accent: #F5A623; --accent-soft: #FFF2D9; --good: #2F8A4E; --good-soft: #E8F4EC;
+    --c1: #E4572E; --c2: #E9A23B; --c3: #3E9B5B; --c4: #2E7DAF; --c5: #8E4A9E;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; }
+  body { font: 10.6pt/1.55 "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+  .page {
+    width: 210mm; height: 297mm; padding: 15mm 18mm 18mm; position: relative; overflow: hidden;
+    page-break-after: always; background: #fff;
+  }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3 { margin: 0; line-height: 1.12; letter-spacing: -0.025em; }
+  h2 { font-size: 22pt; font-weight: 800; letter-spacing: -0.035em; }
+  h3 { font-size: 12.5pt; font-weight: 700; }
+  p { margin: 0; }
+  .lede { font-size: 11.5pt; color: var(--muted); margin-top: 2.5mm; max-width: 160mm; line-height: 1.45; }
+  .chapter { display: flex; align-items: center; gap: 3mm; margin-bottom: 3mm; font-weight: 700; font-size: 9.5pt; color: var(--muted); }
+  .chapter b { width: 8mm; height: 8mm; border-radius: 50%; background: var(--navy); color: var(--accent); display: grid; place-items: center; font-size: 9.5pt; }
+  .foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8pt; color: #8792A8; border-top: 1px solid var(--line); padding-top: 3mm; }
+  .card { border: 1px solid var(--line); border-radius: 5mm; padding: 4mm 5mm; background: #fff; }
+  .soft { background: var(--bg); border-color: transparent; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .mt { margin-top: 5mm; } .mt-s { margin-top: 2.6mm; } .mt-l { margin-top: 6.5mm; }
+  .muted { color: var(--muted); }
+  .small { font-size: 9.2pt; }
+  code, .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 9pt; }
+  code { background: var(--bg); padding: .3mm 1.4mm; border-radius: 1.2mm; }
+  .cmd { display: block; background: var(--navy); color: #fff; border-radius: 3mm; padding: 3mm 4mm; margin-top: 2mm; font-family: "JetBrains Mono", Menlo, monospace; font-size: 9.4pt; }
+  .cmd small { display: block; color: #9FB0D6; font-family: "Plus Jakarta Sans", sans-serif; font-size: 7.8pt; margin-bottom: .8mm; }
+  .note { border-radius: 4mm; padding: 3.2mm 5mm; background: var(--accent-soft); font-size: 9.8pt; }
+  .note b { display: block; margin-bottom: .6mm; }
+  .note.green { background: var(--good-soft); }
+  .shot { border: 1px solid var(--line); border-radius: 4mm; overflow: hidden; box-shadow: 0 3mm 8mm -4mm rgba(13,22,48,.3); }
+  .shot img { display: block; width: 100%; }
+  .cap { font-size: 8.6pt; color: var(--muted); margin-top: 2mm; }
+  ul.clean { margin: 0; padding: 0; list-style: none; display: grid; gap: 2mm; }
+  ul.clean li { padding-left: 6mm; position: relative; }
+  ul.clean li::before { content: ""; position: absolute; left: 0; top: 1.5mm; width: 3.2mm; height: 3.2mm; border-radius: 50%; background: var(--accent); }
+  ul.clean.x li::before { background: #C9D0DD; }
+
+  /* cover */
+  .cover { background: linear-gradient(155deg, #0D1630 0%, #18244A 70%, #2A2A52 100%); color: #fff; padding: 22mm 20mm; }
+  .cover::before { content: ""; position: absolute; right: -50mm; top: -50mm; width: 170mm; height: 170mm; border-radius: 50%; background: radial-gradient(closest-side, rgba(245,166,35,.34), transparent); }
+  .brand { display: flex; align-items: center; gap: 3mm; font-weight: 800; font-size: 15pt; position: relative; }
+  .brand svg { width: 9mm; height: 9mm; }
+  .cover h1 { font-size: 50pt; font-weight: 800; letter-spacing: -0.045em; margin-top: 30mm; position: relative; }
+  .cover .sub { font-size: 15pt; color: #C9D2E8; margin-top: 7mm; max-width: 125mm; line-height: 1.45; position: relative; }
+  .cover .pill { display: inline-block; margin-top: 10mm; background: var(--accent); color: var(--navy); font-weight: 700; padding: 2.4mm 5mm; border-radius: 99mm; font-size: 10.5pt; position: relative; }
+  .cover-photo { position: absolute; left: 20mm; right: 20mm; bottom: 34mm; height: 86mm; border-radius: 7mm; overflow: hidden; }
+  .cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 35%; display: block; }
+  .cover .foot { color: #9FB0D6; border-color: rgba(255,255,255,.18); left: 20mm; right: 20mm; bottom: 14mm; }
+
+  /* flow diagram */
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; }
+  .step { border-radius: 4mm; padding: 4mm 3.5mm 4.5mm; background: var(--bg); position: relative; }
+  .step .n { width: 7mm; height: 7mm; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 9pt; background: var(--c); }
+  .step h3 { font-size: 10.6pt; margin-top: 2.5mm; }
+  .step p { font-size: 8.7pt; color: var(--muted); margin-top: 1.2mm; line-height: 1.42; }
+  .step:not(:last-child)::after { content: "›"; position: absolute; right: -2.6mm; top: 3.6mm; font-size: 15pt; font-weight: 800; color: #B5BED0; z-index: 2; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9.7pt; }
+  th { text-align: left; font-size: 8.6pt; color: var(--muted); font-weight: 700; padding: 0 3mm 2mm 0; border-bottom: 1.5px solid var(--navy); }
+  td { padding: 1.9mm 3mm 1.9mm 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+
+  .steps { counter-reset: s; display: grid; gap: 2.6mm; margin: 0; padding: 0; list-style: none; }
+  .steps > li { counter-increment: s; display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; align-items: start; }
+  .steps > li::before { content: counter(s); width: 8mm; height: 8mm; border-radius: 50%; background: var(--accent); color: var(--navy); font-weight: 800; display: grid; place-items: center; font-size: 10pt; }
+  .steps h3 { font-size: 11pt; margin-top: 1.2mm; }
+  .steps p { color: var(--muted); font-size: 9.7pt; margin-top: .8mm; }
+
+  .stat { border-radius: 5mm; background: var(--navy); color: #fff; padding: 5mm; }
+  .stat b { display: block; font-size: 24pt; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--accent); }
+  .stat span { display: block; font-size: 8.8pt; color: #C9D2E8; margin-top: 2mm; }
+  .tabname { display: inline-block; background: var(--navy); color: #fff; font-weight: 700; font-size: 8.8pt; padding: .9mm 3.2mm; border-radius: 99mm; margin-bottom: 2mm; }
+  dl.gloss { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm 5mm; }
+  dl.gloss dd { font-size: 8.6pt !important; line-height: 1.4; }
+  .cmds { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .page.tight .card p, .page.tight .steps p { font-size: 9.2pt; }
+  .page.tight .mt-l { margin-top: 4.6mm; }
+  .page.tight td { padding-top: 1.4mm; padding-bottom: 1.4mm; }
+  .page.tight .card { padding: 3mm 4.5mm; }
+  .page.tight .grid2 { gap: 3mm; }
+  dl.gloss dt { font-weight: 700; }
+  dl.gloss dd { margin: 0; color: var(--muted); font-size: 9.4pt; }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="brand">
+    <svg viewBox="0 0 32 32"><g stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M16 28 L9 19 L6 12" stroke="#E4572E"/><path d="M16 28 L12 15 L11 6" stroke="#E9A23B"/><path d="M16 28 L16 14 L16 4" stroke="#3E9B5B"/><path d="M16 28 L20 15 L21 7" stroke="#2E7DAF"/><path d="M16 28 L23 18 L26 12" stroke="#8E4A9E"/></g></svg>
+    SARA
+  </div>
+  <h1>Sign to speech.<br>Speech to sign.</h1>
+  <p class="sub">A simple guide to the SARA project: what it is, how it works, how to run it and how to present it.</p>
+  <span class="pill">Student guide, no technical background needed</span>
+  <div class="cover-photo"><img src="img/hello.jpg" alt=""></div>
+  <div class="foot"><span>SARA: Smart AI-Based Universal Communication and Accessibility System</span><span>Proof of concept</span></div>
+</section>
+
+<!-- 2 WHAT IS SARA -->
+<section class="page">
+  <div class="chapter"><b>1</b> The idea</div>
+  <h2>What is SARA?</h2>
+  <p class="lede">SARA is a computer program that helps a person who signs and a person who speaks understand each other.</p>
+
+  <div class="grid2 mt-l">
+    <div class="card">
+      <span class="tabname">Direction 1</span>
+      <h3>Signs become words</h3>
+      <p class="muted mt-s">You hold a hand sign in front of the webcam. SARA shows the word on screen and can say it out loud.</p>
+    </div>
+    <div class="card">
+      <span class="tabname">Direction 2</span>
+      <h3>Words become signs</h3>
+      <p class="muted mt-s">You speak in English or Malayalam, or type a sentence. SARA draws a hand showing the sign for each word.</p>
+    </div>
+  </div>
+
+  <h3 class="mt-l">The problem it tries to solve</h3>
+  <p class="muted mt-s">Many people who are deaf or cannot speak use sign language. Most other people do not know it, so everyday conversations need an interpreter. SARA tests whether an ordinary laptop with a webcam can do a small part of that job.</p>
+
+  <h3 class="mt-l">Three things that make it special</h3>
+  <div class="grid3 mt-s">
+    <div class="card soft"><h3>It learns from you</h3><p class="muted small mt-s">You show it examples of a sign and it learns that sign. You can add your own signs.</p></div>
+    <div class="card soft"><h3>It is private</h3><p class="muted small mt-s">Camera pictures and voice stay on your computer. Nothing is sent to the internet.</p></div>
+    <div class="card soft"><h3>It is honest</h3><p class="muted small mt-s">It tests itself and shows real scores. No number in the app is made up.</p></div>
+  </div>
+
+  <div class="note mt-l">
+    <b>Important to say when you present</b>
+    SARA is a proof of concept, which means a small working model built to test an idea. The six signs are simple demonstration poses. They are not verified Indian Sign Language, which also uses movement, both hands and facial expression.
+  </div>
+
+  <h3 class="mt-l">The six signs it starts with</h3>
+  <table class="mt-s">
+    <tr><th>Hand pose</th><th>SARA says</th><th>Hand pose</th><th>SARA says</th></tr>
+    <tr><td>Open palm</td><td>HELLO</td><td>Victory sign</td><td>PEACE</td></tr>
+    <tr><td>Closed fist</td><td>YES</td><td>Thumbs down</td><td>NO</td></tr>
+    <tr><td>Thumbs up</td><td>GOOD</td><td>Good morning pose</td><td>GOOD MORNING</td></tr>
+  </table>
+  <div class="foot"><span>SARA student guide</span><span>2</span></div>
+</section>
+
+<!-- 3 HOW IT WORKS -->
+<section class="page">
+  <div class="chapter"><b>2</b> How it works</div>
+  <h2>From a hand to a word, in five steps</h2>
+  <p class="lede">The computer does not understand pictures the way we do. It turns your hand into numbers, then compares those numbers with examples it has seen before.</p>
+
+  <div class="flow mt-l">
+    <div class="step" style="--c:var(--c1)"><span class="n">1</span><h3>Camera</h3><p>The webcam takes many pictures every second.</p></div>
+    <div class="step" style="--c:var(--c2)"><span class="n">2</span><h3>Find the hand</h3><p>A tool called MediaPipe marks 21 points on the hand: fingertips, knuckles and wrist.</p></div>
+    <div class="step" style="--c:var(--c3)"><span class="n">3</span><h3>Make numbers</h3><p>Each point has 3 numbers for its position. 21 × 3 = 63 numbers describe the pose.</p></div>
+    <div class="step" style="--c:var(--c4)"><span class="n">4</span><h3>Decide</h3><p>The trained model looks at the 63 numbers and picks the sign that matches best.</p></div>
+    <div class="step" style="--c:var(--c5)"><span class="n">5</span><h3>Show and speak</h3><p>The word appears on screen and the computer can read it aloud.</p></div>
+  </div>
+
+  <div class="grid2 mt-l">
+    <div>
+      <h3>How does it "decide"? Think of 200 judges</h3>
+      <p class="muted mt-s">The model is called a <b>Random Forest</b>. Imagine 200 judges. Each judge asks simple yes or no questions about the hand, such as "is the thumb far from the palm?", and then votes for a sign. The sign with the most votes wins.</p>
+      <p class="muted mt-s">The share of judges who agree is the <b>confidence</b>. If too few agree, SARA says "Not sure" and stays quiet. That is safer than guessing.</p>
+    </div>
+    <div>
+      <h3>How does it learn? By examples</h3>
+      <p class="muted mt-s">Nobody writes rules like "a fist means YES". You record about 100 examples of each sign. Training lets the 200 judges study those examples and work out their own questions.</p>
+      <p class="muted mt-s">This is called <b>machine learning</b>: the computer learns from examples in place of fixed instructions.</p>
+    </div>
+  </div>
+
+  <h3 class="mt-l">The other direction: from speech to a sign</h3>
+  <div class="flow mt-s" style="grid-template-columns: repeat(4, 1fr)">
+    <div class="step" style="--c:var(--c4)"><span class="n">1</span><h3>Microphone</h3><p>You hold a button and talk.</p></div>
+    <div class="step" style="--c:var(--c3)"><span class="n">2</span><h3>Speech to text</h3><p>A tool called Whisper writes down what you said. It runs on your computer.</p></div>
+    <div class="step" style="--c:var(--c2)"><span class="n">3</span><h3>Match words</h3><p>SARA looks up each word, for example "hello", in its list of signs.</p></div>
+    <div class="step" style="--c:var(--c1)"><span class="n">4</span><h3>Draw the hand</h3><p>It draws a hand in that pose, using the examples you recorded.</p></div>
+  </div>
+
+  <div class="note green mt-l">
+    <b>Why the numbers work for any hand position</b>
+    Before deciding, SARA measures every point from the wrist and adjusts for hand size. So the same sign gives nearly the same 63 numbers whether your hand is near or far, left or right in the picture.
+  </div>
+  <div class="foot"><span>SARA student guide</span><span>3</span></div>
+</section>
+
+<!-- 4 TOUR 1 -->
+<section class="page">
+  <div class="chapter"><b>3</b> A tour of the app</div>
+  <h2>What you see on screen</h2>
+  <p class="lede">SARA opens in a web browser. It starts with a welcome page, then the app with five tabs along the top.</p>
+
+  <div class="mt">
+    <div class="shot"><img src="img/landing.jpg" alt="SARA welcome page"></div>
+    <p class="cap"><b>Welcome page.</b> It explains SARA and shows the signs this computer knows. The "Open SARA" button starts the app.</p>
+  </div>
+  <div class="grid2 mt">
+    <div>
+      <div class="shot"><img src="img/recognize.jpg" alt="Recognize tab"></div>
+      <p class="cap"><span class="tabname">Recognize</span><br>Turn on the camera and hold up a sign. The word appears in large letters. The bars on the right show how sure the model is about each sign.</p>
+    </div>
+    <div>
+      <div class="shot"><img src="img/speak.jpg" alt="Speak tab"></div>
+      <p class="cap"><span class="tabname">Speak</span><br>Hold the button and talk, or type a sentence. Each word that has a sign is drawn as a hand, one after another.</p>
+    </div>
+  </div>
+  <div class="foot"><span>SARA student guide</span><span>4</span></div>
+</section>
+
+<!-- 5 TOUR 2 -->
+<section class="page">
+  <div class="chapter"><b>3</b> A tour of the app</div>
+  <h2>Teaching and checking</h2>
+  <p class="lede">The other three tabs are where SARA learns and where you check how well it learned.</p>
+  <div class="grid2 mt">
+    <div>
+      <div class="shot"><img src="img/collect.jpg" alt="Collect tab"></div>
+      <p class="cap"><span class="tabname">Collect</span><br>Pick a sign and hold the red button to record examples. "Add a sign" lets you create your own. The pencil edits or deletes a sign.</p>
+    </div>
+    <div>
+      <div class="shot"><img src="img/train.jpg" alt="Train tab"></div>
+      <p class="cap"><span class="tabname">Train</span><br>One click teaches the model. It then shows scores and a table of which signs it mixed up.</p>
+    </div>
+  </div>
+  <div class="grid2 mt">
+    <div>
+      <div class="shot"><img src="img/dataset.jpg" alt="Dataset tab"></div>
+      <p class="cap"><span class="tabname">Dataset</span><br>Shows how many examples are saved for each sign, and lets you clear them. A backup is kept so a clear can be undone.</p>
+    </div>
+    <div class="card soft" style="align-self:start">
+      <h3>The order to remember</h3>
+      <ol class="steps mt-s">
+        <li><div><h3>Collect</h3><p>Show examples.</p></div></li>
+        <li><div><h3>Train</h3><p>Let it learn.</p></div></li>
+        <li><div><h3>Recognize or Speak</h3><p>Use it.</p></div></li>
+      </ol>
+      <p class="small muted mt">Dataset is for looking at what you have saved.</p>
+    </div>
+  </div>
+  <div class="foot"><span>SARA student guide</span><span>5</span></div>
+</section>
+
+<!-- 6 TOOLS -->
+<section class="page">
+  <div class="chapter"><b>4</b> What it is built with</div>
+  <h2>The tools, in plain words</h2>
+  <p class="lede">SARA is written in the Python language. It uses free, well-known tools. You do not need to know them to run it.</p>
+
+  <table class="mt-l">
+    <tr><th>Tool</th><th>Its job in SARA</th><th>Like a…</th></tr>
+    <tr><td>Python 3.11</td><td>The language the program is written in.</td><td>The language of a recipe</td></tr>
+    <tr><td>OpenCV</td><td>Reads pictures from the webcam.</td><td>The eyes</td></tr>
+    <tr><td>MediaPipe</td><td>Finds the hand and its 21 points.</td><td>Someone pointing at each joint</td></tr>
+    <tr><td>scikit-learn</td><td>Provides the Random Forest that learns the signs.</td><td>The 200 judges</td></tr>
+    <tr><td>Whisper</td><td>Turns speech into text, offline.</td><td>The ears</td></tr>
+    <tr><td>Flask</td><td>Shows the app in your web browser.</td><td>The waiter between kitchen and table</td></tr>
+    <tr><td>NumPy, Pandas</td><td>Handle the numbers and the saved examples.</td><td>A calculator and a notebook</td></tr>
+    <tr><td>HTML, CSS, JavaScript</td><td>Build what you see and click on.</td><td>The shop front</td></tr>
+  </table>
+
+  <div class="grid2 mt-l">
+    <div class="card">
+      <h3>Two parts that talk to each other</h3>
+      <p class="muted mt-s"><b>The front</b> is the page in your browser. It shows the camera and the buttons.</p>
+      <p class="muted mt-s"><b>The back</b> is the Python program. It does the thinking: finding the hand, deciding the sign, training.</p>
+      <p class="muted mt-s">Both run on the same computer. The browser address <code>127.0.0.1</code> means "this computer".</p>
+    </div>
+    <div class="card">
+      <h3>What it does not use</h3>
+      <ul class="clean x mt-s">
+        <li>No cloud services or online AI.</li>
+        <li>No account or sign-up.</li>
+        <li>No large deep-learning systems such as TensorFlow or PyTorch for the sign model.</li>
+      </ul>
+      <p class="muted small mt-s">This keeps it light enough for a normal laptop.</p>
+    </div>
+  </div>
+
+  <div class="note mt-l">
+    <b>Internet is needed only twice</b>
+    Once to install the tools, and once the first time you use the Speak tab, when the speech tool downloads (about 480 MB). After that SARA works offline. Online, the pages also load a nicer font.
+  </div>
+  <div class="foot"><span>SARA student guide</span><span>6</span></div>
+</section>
+
+<!-- 7 SOURCE CODE -->
+<section class="page">
+  <div class="chapter"><b>5</b> The source code</div>
+  <h2>What is inside the folder</h2>
+  <p class="lede">"Source code" is the set of text files that make up the program. Each file has one clear job.</p>
+
+  <div class="grid2 mt">
+    <div>
+      <h3>The thinking part (Python files)</h3>
+      <table class="mt-s">
+        <tr><td class="mono">web_app.py</td><td>Starts SARA and connects the browser to everything else. <b>This is the file you run.</b></td></tr>
+        <tr><td class="mono">hand_utils.py</td><td>Finds the hand and turns it into 63 numbers.</td></tr>
+        <tr><td class="mono">collect.py</td><td>Saves recorded examples.</td></tr>
+        <tr><td class="mono">train.py</td><td>Teaches the model and tests it.</td></tr>
+        <tr><td class="mono">predict.py</td><td>Decides which sign it sees, and steadies the answer.</td></tr>
+        <tr><td class="mono">speech.py</td><td>Turns speech into text and matches words to signs.</td></tr>
+        <tr><td class="mono">dataset_utils.py</td><td>Checks, counts, clears and restores saved examples.</td></tr>
+        <tr><td class="mono">config.py</td><td>All settings in one place.</td></tr>
+        <tr><td class="mono">main.py</td><td>An older text-menu version, without the browser.</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>The part you see (web folder)</h3>
+      <table class="mt-s">
+        <tr><td class="mono">landing.html</td><td>The welcome page.</td></tr>
+        <tr><td class="mono">index.html</td><td>The app with its five tabs.</td></tr>
+        <tr><td class="mono">app.js</td><td>Makes the app's buttons and camera work.</td></tr>
+        <tr><td class="mono">hand.js</td><td>Draws the hand pictures.</td></tr>
+        <tr><td class="mono">style.css</td><td>Colours and layout.</td></tr>
+        <tr><td class="mono">img/</td><td>Photos and screenshots.</td></tr>
+      </table>
+
+      <h3 class="mt">What SARA creates by itself</h3>
+      <table class="mt-s">
+        <tr><td class="mono">data/dataset.csv</td><td>Your recorded examples. Numbers only, no pictures.</td></tr>
+        <tr><td class="mono">data/gestures.json</td><td>The list of signs.</td></tr>
+        <tr><td class="mono">models/</td><td>The trained model, which is SARA's memory.</td></tr>
+        <tr><td class="mono">logs/</td><td>A diary of each training.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid2 mt">
+    <div class="card soft">
+      <h3>Two more items</h3>
+      <p class="muted small mt-s"><span class="mono">requirements.txt</span> is the shopping list of tools to install.</p>
+      <p class="muted small mt-s"><span class="mono">venv/</span> is a private box where those tools are installed, so they do not disturb other programs. It is large and should not be shared; each computer makes its own.</p>
+    </div>
+    <div class="note">
+      <b>How the files work together when you sign</b>
+      Browser (app.js) sends a camera picture → web_app.py receives it → hand_utils.py makes 63 numbers → predict.py picks the sign → the word goes back to the browser.
+    </div>
+  </div>
+  <div class="foot"><span>SARA student guide</span><span>7</span></div>
+</section>
+
+<!-- 8 SETUP -->
+<section class="page">
+  <div class="chapter"><b>6</b> Running SARA</div>
+  <h2>First-time setup</h2>
+  <p class="lede">Do this once on each computer. It takes about ten minutes and needs internet.</p>
+
+  <div class="grid3 mt">
+    <div class="card soft"><h3>You need</h3><p class="muted small mt-s">A laptop with a webcam and microphone, running Windows, macOS or Linux.</p></div>
+    <div class="card soft"><h3>Install first</h3><p class="muted small mt-s"><b>Python 3.11</b> from python.org, and the <b>Google Chrome</b> browser.</p></div>
+    <div class="card soft"><h3>Have ready</h3><p class="muted small mt-s">The <b>SARA</b> project folder, copied onto the computer.</p></div>
+  </div>
+
+  <ol class="steps mt-l">
+    <li><div>
+      <h3>Open a terminal inside the SARA folder</h3>
+      <p>A terminal is a window where you type commands. On Windows, open the SARA folder, click the address bar, type <code>cmd</code> and press Enter. On a Mac, right-click the SARA folder and choose "New Terminal at Folder".</p>
+    </div></li>
+    <li><div>
+      <h3>Create the private tool box</h3>
+      <p>Type this and press Enter. It creates the <code>venv</code> folder.</p>
+      <div class="cmds"><span class="cmd"><small>Windows</small>py -3.11 -m venv venv</span><span class="cmd"><small>Mac or Linux</small>python3.11 -m venv venv</span></div>
+    </div></li>
+    <li><div>
+      <h3>Switch the tool box on</h3>
+      <p>You will see <code>(venv)</code> appear at the start of the line.</p>
+      <div class="cmds"><span class="cmd"><small>Windows</small>venv\Scripts\activate</span><span class="cmd"><small>Mac or Linux</small>source venv/bin/activate</span></div>
+    </div></li>
+    <li><div>
+      <h3>Install the tools</h3>
+      <p>This downloads everything on the shopping list. Wait until it finishes.</p>
+      <span class="cmd">pip install -r requirements.txt</span>
+    </div></li>
+  </ol>
+
+  <div class="note mt">
+    <b>Use Python 3.11 exactly</b>
+    The hand-finding tool does not work with the newest Python versions. If the install shows errors, check the version by typing <code>python --version</code> after step 3.
+  </div>
+  <div class="foot"><span>SARA student guide</span><span>8</span></div>
+</section>
+
+<!-- 9 START -->
+<section class="page tight">
+  <div class="chapter"><b>6</b> Running SARA</div>
+  <h2>Starting it every time</h2>
+  <p class="lede">After the first-time setup, starting SARA takes three short steps.</p>
+
+  <ol class="steps mt-l">
+    <li><div>
+      <h3>Open a terminal in the SARA folder and switch the tool box on</h3>
+      <div class="cmds"><span class="cmd"><small>Windows</small>venv\Scripts\activate</span><span class="cmd"><small>Mac or Linux</small>source venv/bin/activate</span></div>
+    </div></li>
+    <li><div>
+      <h3>Start SARA</h3>
+      <p>Leave this window open while you use SARA. It will print a line saying SARA is running.</p>
+      <span class="cmd">python web_app.py</span>
+    </div></li>
+    <li><div>
+      <h3>Open it in Chrome</h3>
+      <p>Type this address in Chrome's address bar. The welcome page appears; click "Open SARA".</p>
+      <span class="cmd">http://127.0.0.1:5050</span>
+    </div></li>
+  </ol>
+
+  <div class="grid2 mt-l">
+    <div class="card">
+      <h3>Allow the camera and microphone</h3>
+      <p class="muted mt-s">The first time, Chrome asks for permission. Click <b>Allow</b>. If you clicked Block by mistake, click the small icon at the left of the address bar and change Camera and Microphone to Allow, then reload.</p>
+      <p class="muted mt-s small">On a Mac, also check System Settings → Privacy &amp; Security → Camera.</p>
+    </div>
+    <div class="card">
+      <h3>Stopping SARA</h3>
+      <p class="muted mt-s">Go to the terminal window and press <b>Ctrl + C</b>. Then you can close the window. Your recorded examples and trained model are saved and will be there next time.</p>
+    </div>
+  </div>
+
+  <h3 class="mt-l">If something goes wrong</h3>
+  <table class="mt-s">
+    <tr><th>What you see</th><th>What to do</th></tr>
+    <tr><td>"This site can't be reached"</td><td>SARA is not running. Do step 2 again and keep the terminal open.</td></tr>
+    <tr><td>"python" is not recognised</td><td>The tool box is not switched on. Do step 1, and look for <code>(venv)</code>.</td></tr>
+    <tr><td>Camera access was blocked</td><td>Allow the camera in Chrome as described above, then reload the page.</td></tr>
+    <tr><td>"No trained model yet"</td><td>Record examples on Collect, then press Train model.</td></tr>
+    <tr><td>Wrong sign or "Not sure"</td><td>Use good light, keep one hand fully in view, and record more examples.</td></tr>
+    <tr><td>Speak tab waits a long time</td><td>The first use downloads the speech tool (about 480 MB). It happens once.</td></tr>
+  </table>
+  <div class="foot"><span>SARA student guide</span><span>9</span></div>
+</section>
+
+<!-- 10 USING -->
+<section class="page">
+  <div class="chapter"><b>7</b> Using SARA</div>
+  <h2>Teach it, then use it</h2>
+  <p class="lede">Follow these steps in order the first time. Later you can go straight to Recognize or Speak.</p>
+
+  <div class="grid2 mt">
+    <ol class="steps">
+      <li><div><h3>Open the Collect tab and turn on the camera</h3><p>Type a session name, such as your name. This helps test with different people later.</p></div></li>
+      <li><div><h3>Pick a sign and record</h3><p>Hold the pose, then hold the red button (or the Space key). Move your hand a little: closer, further, slightly turned. Aim for 100 examples.</p></div></li>
+      <li><div><h3>Repeat for every sign</h3><p>Each sign needs at least 20 examples before it can be trained.</p></div></li>
+      <li><div><h3>Open the Train tab and press Train model</h3><p>A loader shows the steps. After a few seconds you see the scores.</p></div></li>
+      <li><div><h3>Open Recognize and show a sign</h3><p>Tick "Read aloud" to hear the word. Words collect in the Conversation box.</p></div></li>
+      <li><div><h3>Open Speak and say "hello"</h3><p>Hold the button while you talk, then let go. Or type a sentence and press Show.</p></div></li>
+    </ol>
+    <div>
+      <div class="shot"><img src="img/addsign.jpg" alt="Add a sign form"></div>
+      <p class="cap"><b>Adding your own sign.</b> On Collect, press "Add a sign". Give it a name, the word SARA should say, and the spoken words that should show it. Then record examples and train again.</p>
+      <div class="note green mt">
+        <b>Tips for good results</b>
+        Bright, even light. A plain background. One hand, fully inside the picture. Record the same sign with small changes so the model learns the pose and not one exact position.
+      </div>
+    </div>
+  </div>
+
+  <div class="card soft mt">
+    <h3>Words SARA understands on the Speak tab</h3>
+    <p class="muted small mt-s">English examples: hello, hi, yes, good, great, peace, no, good morning. Malayalam words work too, in Malayalam script or typed in English letters, for example <i>namaskaram</i>, <i>athe</i>, <i>nallathu</i>, <i>alla</i>, <i>suprabhatham</i>. A longer phrase wins over a single word, so "good morning" shows one sign. Other English words are spelled letter by letter on screen.</p>
+  </div>
+  <div class="foot"><span>SARA student guide</span><span>10</span></div>
+</section>
+
+<!-- 11 RESULTS -->
+<section class="page">
+  <div class="chapter"><b>8</b> Results and limits</div>
+  <h2>How well does it work?</h2>
+  <p class="lede">These are the real results from the current project on this computer, not promises.</p>
+
+  <div class="grid3 mt-l" style="grid-template-columns: repeat(4, 1fr)">
+    <div class="stat"><b>681</b><span>examples recorded</span></div>
+    <div class="stat"><b>6</b><span>signs learned</span></div>
+    <div class="stat"><b>98.5%</b><span>correct on 137 examples it had not seen</span></div>
+    <div class="stat"><b>1</b><span>recording session so far</span></div>
+  </div>
+
+  <div class="grid2 mt-l">
+    <div>
+      <h3>How the test is done</h3>
+      <p class="muted mt-s">Before training, SARA hides one fifth of the examples. It learns from the rest, then is tested on the hidden ones. This is like a teacher keeping some exam questions secret, so the score shows real learning and not memory.</p>
+      <p class="muted mt-s">Out of 137 hidden examples it got 135 right. The two mistakes were between Open Palm, Closed Fist and Good Morning.</p>
+    </div>
+    <div class="note" style="align-self:start">
+      <b>Read the score carefully</b>
+      All examples were recorded by one person in one sitting, so they look alike. With a new person, different light or another room, expect a lower score. To measure that fairly, record a second session with another person; SARA then tests each session against the others.
+    </div>
+  </div>
+
+  <h3 class="mt-l">What it cannot do yet</h3>
+  <div class="grid2 mt-s">
+    <ul class="clean x">
+      <li>It reads one hand held still. It cannot read moving signs.</li>
+      <li>It does not use two hands or facial expression, which real sign languages need.</li>
+      <li>Its signs are demonstration poses, not verified Indian Sign Language.</li>
+    </ul>
+    <ul class="clean x">
+      <li>It knows single words and short phrases, not full sentences or grammar.</li>
+      <li>A pose it never learned can still be guessed as one of the known signs.</li>
+      <li>Signs that look alike need many more examples.</li>
+    </ul>
+  </div>
+
+  <h3 class="mt-l">Where it could go next</h3>
+  <div class="grid3 mt-s">
+    <div class="card soft"><h3>Real signs</h3><p class="muted small mt-s">Work with sign language teachers to record verified signs.</p></div>
+    <div class="card soft"><h3>Movement</h3><p class="muted small mt-s">Read short video clips so moving and two-handed signs work.</p></div>
+    <div class="card soft"><h3>More people</h3><p class="muted small mt-s">Collect examples from many people so it works for everyone.</p></div>
+  </div>
+  <div class="foot"><span>SARA student guide</span><span>11</span></div>
+</section>
+
+<!-- 12 PRESENTING -->
+<section class="page tight">
+  <div class="chapter"><b>9</b> Presenting SARA</div>
+  <h2>A five-minute presentation plan</h2>
+  <p class="lede">Start SARA and check the camera before you begin. Keep the terminal window open in the background.</p>
+
+  <table class="mt-l">
+    <tr><th>Time</th><th>What to say</th><th>What to show</th></tr>
+    <tr><td>0:00</td><td>The problem: people who sign and people who speak often cannot talk without an interpreter.</td><td>The welcome page</td></tr>
+    <tr><td>0:45</td><td>SARA works in two directions and runs fully on this laptop.</td><td>Click "Open SARA"</td></tr>
+    <tr><td>1:15</td><td>"Watch: I show a sign and it says the word."</td><td>Recognize tab: open palm, thumbs up, fist</td></tr>
+    <tr><td>2:15</td><td>"Now the other way: I speak and it shows the sign."</td><td>Speak tab: say "good morning, hello"</td></tr>
+    <tr><td>3:00</td><td>How it learns: 21 points, 63 numbers, 200 judges voting.</td><td>Collect tab, then press Train model</td></tr>
+    <tr><td>4:00</td><td>The real score, and why it would be lower with new people.</td><td>Train tab scores</td></tr>
+    <tr><td>4:30</td><td>Limits and what comes next. Invite questions.</td><td>Add a sign form</td></tr>
+  </table>
+
+  <h3 class="mt-l">Questions you may be asked</h3>
+  <div class="grid2 mt-s">
+    <div class="card"><h3>Is this real sign language?</h3><p class="muted small mt-s">No. These are simple demonstration poses. Real sign language needs movement, two hands and expression. The project shows the method works on a small scale.</p></div>
+    <div class="card"><h3>Is my video sent anywhere?</h3><p class="muted small mt-s">No. Everything runs on this computer. Only numbers describing the hand are saved, never pictures.</p></div>
+    <div class="card"><h3>Why not a bigger AI?</h3><p class="muted small mt-s">A small model trains in seconds on a normal laptop and is easy to explain. It is enough for a handful of still poses.</p></div>
+    <div class="card"><h3>Can it learn new signs?</h3><p class="muted small mt-s">Yes. Add a sign on the Collect tab, record examples and train again. No programming is needed.</p></div>
+  </div>
+
+  <h3 class="mt-l">Word list</h3>
+  <dl class="gloss mt-s">
+    <div><dt>Proof of concept</dt><dd>A small working model built to test whether an idea is possible.</dd></div>
+    <div><dt>Model</dt><dd>What the computer has learned; here, the 200 judges.</dd></div>
+    <div><dt>Training</dt><dd>Letting the model learn from recorded examples.</dd></div>
+    <div><dt>Dataset</dt><dd>All the recorded examples together.</dd></div>
+    <div><dt>Landmark</dt><dd>One of the 21 points marked on the hand.</dd></div>
+    <div><dt>Accuracy</dt><dd>The share of test examples it got right.</dd></div>
+    <div><dt>Confidence</dt><dd>How sure the model is about one answer.</dd></div>
+    <div><dt>Offline</dt><dd>Working without an internet connection.</dd></div>
+  </dl>
+  <div class="foot"><span>SARA student guide</span><span>12</span></div>
+</section>
+
+</body>
+</html>

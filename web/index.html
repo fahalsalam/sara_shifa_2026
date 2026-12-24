@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SARA · Sign recognition</title>
+  <!-- Fonts load from Google Fonts when online; the page falls back to system fonts offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" title="SARA home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <g stroke-width="2.4" stroke-linecap="round" fill="none">
+          <path d="M16 28 L9 19 L6 12" stroke="#E4572E"/>
+          <path d="M16 28 L12 15 L11 6" stroke="#E9A23B"/>
+          <path d="M16 28 L16 14 L16 4" stroke="#3E9B5B"/>
+          <path d="M16 28 L20 15 L21 7" stroke="#2E7DAF"/>
+          <path d="M16 28 L23 18 L26 12" stroke="#8E4A9E"/>
+        </g>
+      </svg>
+      <div>
+        <span class="brand-name">SARA</span>
+        <span class="brand-sub">Sign recognition prototype</span>
+      </div>
+    </a>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" class="tab" data-view="recognize" aria-selected="true">Recognize</button>
+      <button role="tab" class="tab" data-view="speak" aria-selected="false">Speak</button>
+      <button role="tab" class="tab" data-view="collect" aria-selected="false">Collect</button>
+      <button role="tab" class="tab" data-view="train" aria-selected="false">Train</button>
+      <button role="tab" class="tab" data-view="dataset" aria-selected="false">Dataset</button>
+    </nav>
+
+    <div class="status" aria-live="polite">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Camera off</span>
+      <span class="status-fps" id="fpsText"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ CAMERA VIEWS (Recognize + Collect) ============ -->
+    <section class="camera-layout" id="cameraLayout">
+      <div class="stage" id="stage">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="flash" id="flash"></div>
+
+        <div class="camera-off" id="cameraOff">
+          <h2>Turn on your camera to begin</h2>
+          <p>Video is processed on this computer only. Nothing is uploaded.</p>
+          <button class="btn btn-primary" id="startCamera">Turn on camera</button>
+          <p class="camera-error" id="cameraError" role="alert"></p>
+        </div>
+
+        <!-- Recognize: live caption -->
+        <div class="caption" id="caption" aria-live="polite">
+          <span class="caption-word" id="captionWord">Show your hand</span>
+          <span class="caption-meter"><span id="captionMeterFill"></span></span>
+          <span class="caption-meta" id="captionMeta"></span>
+        </div>
+
+        <!-- Collect: current gesture badge -->
+        <div class="collect-badge" id="collectBadge">
+          <span class="collect-badge-swatch" id="badgeSwatch"></span>
+          <span id="badgeText">Open Palm</span>
+        </div>
+      </div>
+
+      <!-- Recognize side panel -->
+      <aside class="panel" id="recognizePanel">
+        <div class="panel-block">
+          <h3>What the model sees</h3>
+          <p class="hint" id="modelHint">Loading model…</p>
+          <ul class="prob-list" id="probList"></ul>
+        </div>
+
+        <div class="panel-block">
+          <label class="slider-label" for="threshold">
+            <span>Confidence needed</span>
+            <output id="thresholdOut">60%</output>
+          </label>
+          <input type="range" id="threshold" min="0.3" max="0.95" step="0.05" value="0.6">
+          <p class="hint">Below this, the caption shows "Not sure". It is a simple filter: poses the model never learned can still score high.</p>
+        </div>
+
+        <div class="panel-block">
+          <div class="row-between">
+            <h3>Conversation</h3>
+            <div class="row-gap">
+              <label class="toggle"><input type="checkbox" id="speakToggle"> Read aloud</label>
+              <button class="btn btn-quiet" id="clearTranscript">Clear</button>
+            </div>
+          </div>
+          <p class="field-warning" id="speakStatus" role="status" hidden></p>
+          <button class="btn btn-primary btn-sound" id="enableSound" hidden>Turn on sound</button>
+          <p class="transcript" id="transcript"><span class="placeholder">Recognized words appear here, one per steady gesture.</span></p>
+        </div>
+      </aside>
+
+      <!-- Collect side panel -->
+      <aside class="panel" id="collectPanel" hidden>
+        <div class="panel-block">
+          <label class="field-label" for="sessionName">Session name</label>
+          <input type="text" id="sessionName" class="text-input" placeholder="e.g. jaseel_morning" maxlength="40" autocomplete="off">
+          <p class="hint">Use a new name per person or recording day.</p>
+          <p class="field-warning" id="sessionWarning" role="status" hidden>No name entered. Samples will be saved under "web_session".</p>
+        </div>
+
+        <div class="panel-block">
+          <div class="row-between">
+            <h3>Pick a sign</h3>
+            <button class="btn btn-quiet btn-add" id="addSignBtn">Add a sign</button>
+          </div>
+          <ul class="gesture-list" id="gestureList" role="radiogroup" aria-label="Sign to record"></ul>
+          <p class="hint" id="signListHint"></p>
+        </div>
+
+        <div class="panel-block capture-block">
+          <button class="btn btn-capture" id="captureBtn">Hold to record</button>
+          <p class="hint">Or hold <kbd>Space</kbd>. <kbd>1</kbd>–<kbd id="lastKey">6</kbd> switch sign. Move your hand a little while recording.</p>
+          <p class="capture-msg" id="captureMsg" role="status"></p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============ SPEAK (speech → sign) ============ -->
+    <section class="camera-layout" id="speakView" hidden>
+      <div>
+        <div class="stage sign-stage" id="signStage">
+          <canvas id="signCanvas" aria-hidden="true"></canvas>
+          <div class="sign-empty" id="signEmpty" hidden>
+            <p id="signEmptyText">No hand picture for this sign yet.</p>
+            <button class="btn btn-light" id="signEmptyBtn">Record it now</button>
+          </div>
+          <div class="sign-caption" aria-live="polite">
+            <span class="sign-word" id="signWord">Speak or type to see the signs</span>
+            <span class="sign-note" id="signNote"></span>
+          </div>
+        </div>
+        <ol class="sign-strip" id="signStrip" aria-label="Words in the sentence"></ol>
+      </div>
+
+      <aside class="panel">
+        <div class="panel-block">
+          <div class="row-between">
+            <h3>Say something</h3>
+            <select id="speechLang" class="select" aria-label="Spoken language"></select>
+          </div>
+          <button class="btn btn-mic" id="micBtn" disabled>
+            <span class="mic-dot"></span><span id="micLabel">Preparing speech model…</span>
+          </button>
+          <p class="hint">Hold the button (or <kbd>Space</kbd>) while you speak, then let go. Speech is recognized on this computer.</p>
+          <p class="field-warning" id="speechStatus" role="status" hidden></p>
+        </div>
+
+        <div class="panel-block">
+          <h3>Heard</h3>
+          <p class="heard" id="heardText"><span class="placeholder">Nothing yet.</span></p>
+          <div class="row-gap">
+            <button class="btn btn-quiet" id="replaySigns" disabled>Play again</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <label class="field-label" for="typeText">Or type a sentence</label>
+          <form class="type-row" id="typeForm">
+            <input type="text" id="typeText" class="text-input" placeholder="e.g. hello, nallathu" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Show</button>
+          </form>
+        </div>
+
+        <details class="panel-block vocab">
+          <summary>Words that have a sign</summary>
+          <ul id="vocabList"></ul>
+          <p class="hint">Other English words are spelled out letter by letter. Add words in <code>config.py</code> → <code>SPEECH_WORDS</code>.</p>
+        </details>
+      </aside>
+    </section>
+
+    <!-- ============ TRAIN ============ -->
+    <section class="page" id="trainView" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Train the model</h1>
+          <p class="lede">Teaches a Random Forest to tell your gestures apart, using every sample you've recorded. Takes a few seconds.</p>
+        </div>
+        <button class="btn btn-primary" id="trainBtn">Train model</button>
+      </div>
+
+      <div class="readiness" id="readiness"></div>
+      <div class="train-loader" id="trainLoader" role="status" aria-live="polite" hidden>
+        <div class="ai-orb" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+        <h2>The AI is learning your signs</h2>
+        <p>This runs on your computer and takes a few seconds.</p>
+        <ol class="train-steps" id="trainSteps"></ol>
+        <div class="train-bar"><span id="trainBar"></span></div>
+      </div>
+      <div id="trainResult"></div>
+    </section>
+
+    <!-- ============ DATASET ============ -->
+    <section class="page" id="datasetView" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Dataset</h1>
+          <p class="lede">Everything saved in <code>data/dataset.csv</code>, from the browser and from the terminal app.</p>
+        </div>
+        <button class="btn btn-quiet" id="refreshDataset">Refresh</button>
+      </div>
+      <div id="datasetBody"></div>
+    </section>
+  </main>
+
+  <dialog class="confirm sign-dialog" id="signDialog" aria-labelledby="signDialogTitle">
+    <form id="signForm" novalidate>
+      <h3 id="signDialogTitle">Add a sign</h3>
+      <p id="signDialogLede">Name the hand pose and choose what SARA says when it sees it. You record examples after saving.</p>
+      <label class="field-label" for="signName">Sign name</label>
+      <input type="text" id="signName" class="text-input" maxlength="40" autocomplete="off" placeholder="e.g. Thank You">
+      <label class="field-label" for="signOutput">SARA says</label>
+      <input type="text" id="signOutput" class="text-input" maxlength="40" autocomplete="off" placeholder="e.g. THANK YOU">
+      <label class="field-label" for="signWords">Spoken words that show this sign</label>
+      <textarea id="signWords" class="text-input" rows="3" placeholder="thank you, thanks, nanni, നന്ദി"></textarea>
+      <p class="hint">Separate words or phrases with commas. English, Malayalam script and Malayalam in English letters all work. Leave empty if the sign is only for the camera.</p>
+      <p class="field-warning" id="signError" role="alert" hidden></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-danger-quiet" id="signDelete" hidden>Delete sign</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-quiet" id="signCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="signSave">Save sign</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="confirm" id="confirmDialog" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">Clear these samples?</h3>
+    <p id="confirmText"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-quiet" onclick="this.closest('dialog').close()">Cancel</button>
+      <button class="btn btn-danger" id="confirmOk">Clear</button>
+    </div>
+  </dialog>
+
+  <script src="/static/hand.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

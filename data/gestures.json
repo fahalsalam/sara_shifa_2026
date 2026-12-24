@@ -1,0 +1,92 @@
+{
+  "gestures": [
+    {
+      "label": "open_palm",
+      "name": "Open Palm",
+      "output": "HELLO",
+      "words": [
+        "hello",
+        "hi",
+        "hey",
+        "namaskaram",
+        "namaskar",
+        "നമസ്കാരം",
+        "ഹലോ",
+        "ഹായ്"
+      ]
+    },
+    {
+      "label": "closed_fist",
+      "name": "Closed Fist",
+      "output": "YES",
+      "words": [
+        "yes",
+        "yeah",
+        "yep",
+        "athe",
+        "ate",
+        "uvvu",
+        "അതെ",
+        "ഉവ്വ്",
+        "ശരി",
+        "shari"
+      ]
+    },
+    {
+      "label": "thumbs_up",
+      "name": "Thumbs Up",
+      "output": "GOOD",
+      "words": [
+        "good",
+        "great",
+        "nice",
+        "nallathu",
+        "nallath",
+        "kollam",
+        "നല്ലത്",
+        "നല്ല",
+        "കൊള്ളാം",
+        "നന്നായി"
+      ]
+    },
+    {
+      "label": "victory",
+      "name": "Victory Sign",
+      "output": "PEACE",
+      "words": [
+        "peace",
+        "samadhanam",
+        "സമാധാനം"
+      ]
+    },
+    {
+      "label": "thumbs_down",
+      "name": "Thumbs Down",
+      "output": "NO",
+      "words": [
+        "no",
+        "nope",
+        "not",
+        "alla",
+        "illa",
+        "venda",
+        "അല്ല",
+        "ഇല്ല",
+        "വേണ്ട"
+      ]
+    },
+    {
+      "label": "good_morning",
+      "name": "Good Morning",
+      "output": "GOOD MORNING",
+      "words": [
+        "good morning",
+        "morning",
+        "suprabhatham",
+        "suprabhatam",
+        "സുപ്രഭാതം",
+        "ഗുഡ് മോർണിംഗ്"
+      ]
+    }
+  ]
+}
